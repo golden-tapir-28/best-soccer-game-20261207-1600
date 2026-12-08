@@ -1,0 +1,43 @@
+/* Garuda Cup — the page chrome around the canvas. The game itself is drawn
+   on the canvas; this only centres it on a dark stadium backdrop. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #07130c;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  width: min(1280px, 100vw);
+  padding: 8px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.credit {
+  margin: 8px 4px 0;
+  font-size: 13px;
+  color: #94a3b8;
+  text-align: center;
+}
