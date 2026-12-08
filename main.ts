@@ -5,7 +5,7 @@
 // can check the entry without ever running the game. Node 22 standard
 // library only; nothing is installed and nothing is fetched.
 
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +30,13 @@ if (!existsSync(gameDir)) throw new Error('main.ts: game/ is missing from the re
 if (!existsSync(shotsDir)) throw new Error('main.ts: screenshots/ is missing from the repository');
 
 // Start from an empty output directory so a second run writes the same bytes.
-rmSync(outDir, { recursive: true, force: true });
+// Never remove outDir itself: on the grader /output is a mount point owned
+// by root that the program (uid 65534) may not delete, rename, recreate or
+// chmod. Only its contents are cleared.
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 
 cpSync(gameDir, join(outDir, 'game'), { recursive: true });
 cpSync(shotsDir, join(outDir, 'screenshots'), { recursive: true });
